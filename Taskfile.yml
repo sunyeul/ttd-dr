@@ -1,0 +1,17 @@
+version: '3'
+
+tasks:
+  default:
+    desc: Lists all available tasks
+    cmds:
+      - task -l
+
+  serve:
+    desc: Runs the FastAPI/Starlette application with uvicorn
+    cmds:
+      - uv run uvicorn {{.UVICORN_APP}} {{.UVICORN_RELOAD}} --host {{.UVICORN_HOST}} --port {{.UVICORN_PORT}}
+
+  adk-web:
+    desc: Runs ADK web with debug logging and SQLite session storage
+    cmds:
+      - uv run adk web --reload_agents --session_service_uri "sqlite:///./sessions.db" app/agents/
